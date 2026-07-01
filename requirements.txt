@@ -1,0 +1,18 @@
+# Web サーバー
+fastapi==0.136.3
+uvicorn==0.49.0
+python-multipart==0.0.30
+
+# AI モデル
+demucs==4.0.1
+basic-pitch==0.4.0
+
+# MIDI 操作
+pretty_midi==0.2.11
+
+# 依存バージョンの固定（重要）
+# demucs は torch/torchaudio/numpy のバージョン整合性が必要。
+# Windows + Python 3.10 では以下の組み合わせが安定して動作する。
+torch==2.1.0
+torchaudio==2.1.0
+numpy<2

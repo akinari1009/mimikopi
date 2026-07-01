@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>MimiKopi - 楽曲をMIDIに変換</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #e0e0ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #a0c4ff;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    p.subtitle {
+      color: #7070aa;
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+    .upload-box {
+      border: 2px dashed #4040aa;
+      border-radius: 16px;
+      padding: 40px 60px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      width: 100%;
+      max-width: 500px;
+    }
+    .upload-box:hover { border-color: #a0c4ff; }
+    .upload-box input { display: none; }
+    .upload-box label {
+      cursor: pointer;
+      font-size: 1rem;
+      color: #a0c4ff;
+    }
+    #fileName { margin-top: 12px; font-size: 0.85rem; color: #7070aa; }
+    button {
+      margin-top: 24px;
+      padding: 12px 40px;
+      background: #3050cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #5070ee; }
+    button:disabled { background: #303050; cursor: not-allowed; }
+    #status {
+      margin-top: 24px;
+      font-size: 0.95rem;
+      color: #80c0ff;
+      min-height: 24px;
+    }
+    #results {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 700px;
+    }
+    .stem-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stem-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: capitalize;
+      color: #c0d8ff;
+    }
+    .stem-icon { font-size: 1.5rem; margin-right: 12px; }
+    .download-btn {
+      margin-top: 0;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      background: #205080;
+    }
+    .download-btn:hover { background: #3070aa; }
+  </style>
+</head>
+<body>
+  <h1>🎵 MimiKopi</h1>
+  <p class="subtitle">楽曲を楽器ごとに分解してMIDIに変換します</p>
+
+  <div class="upload-box">
+    <label for="audioFile" style="cursor:pointer">
+      クリックして音楽ファイルを選択<br>
+      <span style="font-size:0.8rem;color:#505080">mp3 / wav / flac 対応</span>
+    </label>
+    <input type="file" id="audioFile" accept="audio/*" onchange="onFileSelect(event)" style="display:block;margin:16px auto 0;cursor:pointer">
+    <p id="fileName"></p>
+  </div>
+
+  <button id="startBtn" onclick="uploadAndProcess()">解析開始</button>
+  <p id="status"></p>
+
+  <div id="results"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
